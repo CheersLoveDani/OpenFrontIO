@@ -8,6 +8,7 @@ import {
   UnitType,
 } from "../game/Game";
 import { TileRef } from "../game/GameMap";
+import { BarracksExecution } from "./BarracksExecution";
 import { CityExecution } from "./CityExecution";
 import { DefensePostExecution } from "./DefensePostExecution";
 import { FactoryExecution } from "./FactoryExecution";
@@ -132,6 +133,9 @@ export class ConstructionExecution implements Execution {
         break;
       case UnitType.Factory:
         this.mg.addExecution(new FactoryExecution(player, this.tile));
+        break;
+      case UnitType.Barracks:
+        this.mg.addExecution(new BarracksExecution(player, this.tile));
         break;
       default:
         console.warn(

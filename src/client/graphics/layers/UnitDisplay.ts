@@ -10,6 +10,7 @@ import atomBombIcon from "../../../../resources/images/NukeIconWhite.svg";
 import portIcon from "../../../../resources/images/PortIcon.svg";
 import samLauncherIcon from "../../../../resources/images/SamLauncherIconWhite.svg";
 import defensePostIcon from "../../../../resources/images/ShieldIconWhite.svg";
+import troopIcon from "../../../../resources/images/TroopIconWhite.svg";
 import { EventBus } from "../../../core/EventBus";
 import { Gold, PlayerActions, UnitType } from "../../../core/game/Game";
 import { GameView } from "../../../core/game/GameView";
@@ -32,6 +33,7 @@ export class UnitDisplay extends LitElement implements Layer {
   private _port = 0;
   private _defensePost = 0;
   private _samLauncher = 0;
+  private _barracks = 0;
   private allDisabled = false;
   private _hoveredUnit: UnitType | null = null;
 
@@ -58,6 +60,7 @@ export class UnitDisplay extends LitElement implements Layer {
       config.isUnitDisabled(UnitType.DefensePost) &&
       config.isUnitDisabled(UnitType.MissileSilo) &&
       config.isUnitDisabled(UnitType.SAMLauncher) &&
+      config.isUnitDisabled(UnitType.Barracks) &&
       config.isUnitDisabled(UnitType.Warship) &&
       config.isUnitDisabled(UnitType.AtomBomb) &&
       config.isUnitDisabled(UnitType.HydrogenBomb) &&
@@ -106,6 +109,7 @@ export class UnitDisplay extends LitElement implements Layer {
     this._port = player.totalUnitLevels(UnitType.Port);
     this._defensePost = player.totalUnitLevels(UnitType.DefensePost);
     this._samLauncher = player.totalUnitLevels(UnitType.SAMLauncher);
+    this._barracks = player.totalUnitLevels(UnitType.Barracks);
     this._factories = player.totalUnitLevels(UnitType.Factory);
     this._warships = player.totalUnitLevels(UnitType.Warship);
     this.requestUpdate();
@@ -172,6 +176,13 @@ export class UnitDisplay extends LitElement implements Layer {
               UnitType.SAMLauncher,
               "sam_launcher",
               this.keybinds["buildSamLauncher"]?.key ?? "6",
+            )}
+            ${this.renderUnitItem(
+              troopIcon,
+              this._barracks,
+              UnitType.Barracks,
+              "barracks",
+              this.keybinds["buildBarracks"]?.key ?? "B",
             )}
           </div>
         </div>

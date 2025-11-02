@@ -191,6 +191,7 @@ export class InputHandler {
       buildDefensePost: "Digit4",
       buildMissileSilo: "Digit5",
       buildSamLauncher: "Digit6",
+      buildBarracks: "KeyB",
       buildWarship: "Digit7",
       buildAtomBomb: "Digit8",
       buildHydrogenBomb: "Digit9",
@@ -378,6 +379,11 @@ export class InputHandler {
       if (e.code === this.keybinds.buildSamLauncher) {
         e.preventDefault();
         this.uiState.ghostStructure = UnitType.SAMLauncher;
+      }
+
+      if (e.code === this.keybinds.buildBarracks) {
+        e.preventDefault();
+        this.uiState.ghostStructure = UnitType.Barracks;
       }
 
       if (e.code === this.keybinds.buildAtomBomb) {

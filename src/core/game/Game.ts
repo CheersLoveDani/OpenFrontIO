@@ -196,6 +196,7 @@ export enum UnitType {
   Construction = "Construction",
   Train = "Train",
   Factory = "Factory",
+  Barracks = "Barracks",
 }
 
 export enum TrainType {
@@ -211,6 +212,7 @@ const _structureTypes: ReadonlySet<UnitType> = new Set([
   UnitType.MissileSilo,
   UnitType.Port,
   UnitType.Factory,
+  UnitType.Barracks,
 ]);
 
 export function isStructureType(type: UnitType): boolean {
@@ -271,6 +273,8 @@ export interface UnitParamsMap {
   [UnitType.SAMLauncher]: Record<string, never>;
 
   [UnitType.City]: Record<string, never>;
+
+  [UnitType.Barracks]: Record<string, never>;
 
   [UnitType.MIRV]: {
     targetTile?: number;

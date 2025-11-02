@@ -552,6 +552,15 @@ export class DefaultConfig implements Config {
           territoryBound: false,
           experimental: true,
         };
+      case UnitType.Barracks:
+        return {
+          cost: this.costWrapper(
+            (numUnits: number) => Math.min(500_000, (numUnits + 1) * 100_000),
+            UnitType.Barracks,
+          ),
+          territoryBound: true,
+          constructionDuration: this.instantBuild() ? 0 : 5 * 10,
+        };
       default:
         assertNever(type);
     }
@@ -850,6 +859,12 @@ export class DefaultConfig implements Config {
     const max = this.maxTroops(player);
 
     let toAdd = 10 + Math.pow(player.troops(), 0.73) / 4;
+
+    // Add bonus from barracks (only on server side where unitCount exists)
+    if ("unitCount" in player && typeof player.unitCount === "function") {
+      const numBarracks = player.unitCount(UnitType.Barracks);
+      toAdd += numBarracks * 5;
+    }
 
     const ratio = 1 - player.troops() / max;
     toAdd *= ratio;
