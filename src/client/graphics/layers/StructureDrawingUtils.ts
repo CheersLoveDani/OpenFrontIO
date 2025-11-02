@@ -17,6 +17,7 @@ export const STRUCTURE_SHAPES: Partial<Record<UnitType, ShapeType>> = {
   [UnitType.Factory]: "circle",
   [UnitType.DefensePost]: "octagon",
   [UnitType.SAMLauncher]: "square",
+  [UnitType.Barracks]: "square",
   [UnitType.MissileSilo]: "triangle",
   [UnitType.Warship]: "cross",
   [UnitType.AtomBomb]: "cross",
